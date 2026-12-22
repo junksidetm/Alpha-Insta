@@ -174,7 +174,7 @@ jobs:
           
           ---
           #### Downstream Integration
-          This release is automatically consumed by [junksidetm/instafel](https://github.com/junksidetm/instafel) for injecting custom typography and emoji engines."
+          This release is automatically consumed by [mrdarksidetm/instafel](https://github.com/mrdarksidetm/instafel) for injecting custom typography and emoji engines."
 
           if gh release view "$TAG_NAME" >/dev/null 2>&1; then
             echo "Release $TAG_NAME already exists. Uploading/updating release assets..."
@@ -195,9 +195,9 @@ jobs:
           GH_TOKEN: ${{ secrets.SYNC_PAT || secrets.GITHUB_TOKEN }}
         run: |
           VERSION="${{ steps.release_gate.outputs.version }}"
-          echo "Dispatching downstream build trigger to junksidetm/instafel for version ${VERSION}..."
+          echo "Dispatching downstream build trigger to mrdarksidetm/instafel for version ${VERSION}..."
           gh workflow run generate_instafel.yml \
-            --repo junksidetm/instafel \
+            --repo mrdarksidetm/instafel \
             --ref main \
             -f target_version="${VERSION}" || \
           echo "Workflow dispatch trigger failed (check permissions); fallback cron in instafel will pick up the release within 6 hours."
